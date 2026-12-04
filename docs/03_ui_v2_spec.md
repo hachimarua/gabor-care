@@ -11,9 +11,9 @@
 
 | もの | 版 | 置き場 |
 |---|---|---|
-| デザイン共通盤 | DESIGN v2.1（2026-10-01 更新） | `obsidian-vault-/_AI_Shared/DESIGN.md` |
-| 文章の書き方 | STYLE.md「文章の書き方 v1」 | `obsidian-vault-/_AI_Shared/STYLE.md` |
-| 雛形・配色・検査 | `tokens.css` / `palette.py` / `check-design.py` | `claude-design/v2/` |
+| デザイン共通盤 | DESIGN v2.1（2026-10-01 更新） | 利用者の共有記憶層（非公開）の `DESIGN.md` |
+| 文章の書き方 | STYLE.md「文章の書き方 v1」 | 利用者の共有記憶層（非公開）の `STYLE.md` |
+| 雛形・配色・検査 | `tokens.css` / `palette.py` / `check-design.py` | 利用者のデザイン共通盤の道具（非公開） |
 
 Gabor Care は生活系として扱う。DESIGN.md 第0層 0-3「医療系の特例」（迷ったら残す）は、臨床判断や投与量に使う画面だけが対象なので当てない。迷ったら消す側で判断した。
 
@@ -21,7 +21,7 @@ Gabor Care は生活系として扱う。DESIGN.md 第0層 0-3「医療系の特
 
 - `check-design.py --lane app`: NG 0件。warn は「逸脱が2箇所」の1件だけ（ホームと目の休憩の2画面で1枠ずつ。1ファイルに複数画面を並べたことによる誤検知）
 - `check-writing.py`: ok（対比1件。FAQ「医療機器ではなく」は、実際に起こりうる誤解を打ち消す用途なので残す）
-- 検査の誤判定を1件見つけた。ホーム底の免責1行は `class="footnote"` で、検査は class に `note` を含む要素を「利用者のデータ」とみなして説明文の検査から外す。そのため免責文は検査を通っていない。免責1行は DESIGN.md で認められているので実害はないが、`check-design.py` 側で `footnote` を除外対象から外すほうがよい（claude-design の別件）
+- 検査の誤判定を1件見つけた。ホーム底の免責1行は `class="footnote"` で、検査は class に `note` を含む要素を「利用者のデータ」とみなして説明文の検査から外す。そのため免責文は検査を通っていない。免責1行は DESIGN.md で認められているので実害はないが、`check-design.py` 側で `footnote` を除外対象から外すほうがよい（デザイン共通盤の道具の別件）
 
 ## 画面の流れ
 
@@ -177,7 +177,7 @@ DESIGN.md 第1層 2-2。各画面の主役に `data-lead` を付けた。アプ�
 
 ### 9〜11 使い方・設定（裏方シート）
 
-凪・Meal Tracker・Workout Tracker と同じ3タブ（使い方／設定／保守）。共通モジュール `claude-design/v2/backstage/` は React 製なので、Gabor Care（素のJS）へはコピーせず、同じ構成と並び順を素のJSで組む。
+凪・Meal Tracker・Workout Tracker と同じ3タブ（使い方／設定／保守）。デザイン共通盤の道具にある共通モジュール（非公開）は React 製なので、Gabor Care（素のJS）へはコピーせず、同じ構成と並び順を素のJSで組む。
 
 - 使い方: できること（2モード）、よくある質問7問（ホームの図の意味を含む）。主画面から外した説明はここへ集めた
 - 設定: 画面サイズ（合わせ直す）、中央の縞の練習をもう一度（**新規**）
